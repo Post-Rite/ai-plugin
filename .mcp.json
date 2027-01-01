@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "postrite": {
+      "type": "http",
+      "url": "https://mcp.postrite.app/mcp"
+    }
+  }
+}

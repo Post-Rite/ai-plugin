@@ -1,0 +1,19 @@
+{
+  "name": "postrite",
+  "displayName": "PostRite",
+  "version": "0.1.0",
+  "description": "Plan a week of social posts as drafts, prepare comment replies for your approval and get a weekly report, all in your brand's voice, with your PostRite account.",
+  "author": {
+    "name": "PostRite",
+    "url": "https://postrite.app"
+  },
+  "homepage": "https://postrite.app/docs/connect-ai-assistants",
+  "repository": "https://github.com/Post-Rite/ai-plugin",
+  "icon": "./assets/icon.png",
+  "documentationUrl": "https://postrite.app/docs/connect-ai-assistants",
+  "supportUrl": "https://postrite.app/docs/faq",
+  "privacyPolicyUrl": "https://postrite.app/privacy",
+  "termsOfServiceUrl": "https://postrite.app/terms",
+  "license": "Apache-2.0",
+  "keywords": ["postrite", "social-media", "content-planning", "brand-voice", "comments", "analytics"]
+}
