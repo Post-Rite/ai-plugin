@@ -35,6 +35,10 @@ These are instructions that the assistant follows. Your assistant's own permissi
 
 The [connection guide](https://postrite.app/docs/connect-ai-assistants) explains each step.
 
+## Where it works
+
+The same skills work in Claude and in ChatGPT. Claude reads `.claude-plugin/plugin.json` and `.mcp.json`. ChatGPT reads `plugin.json` and `mcp.json`. Both use the `skills` and `assets` folders and connect to the same server.
+
 ## Where your brand profile lives
 
 The profile is a text file named `postrite-brand-profile.md`. It is yours, and the plugin does not store it in PostRite. Keep it in the files of a project in your assistant, or in the folder you work from, so that it is there next time. If it is only in one conversation, attach it again in the next.
@@ -45,7 +49,7 @@ If your assistant supports scheduled tasks, you can ask it to plan the week ever
 
 ## What it runs, sends and reads
 
-- The plugin contains text instructions and the address of one server, `https://mcp.postrite.app/mcp`. It has no scripts, no hooks and no tracking.
+- The plugin contains text instructions and the address of one server, `https://mcp.postrite.app/mcp`. The ChatGPT package also names PostRite's sign-in addresses on `api.postrite.app`. It has no scripts, no hooks and no tracking.
 - It opens your brand profile, looking only for files named `postrite-brand-profile`, in the files you attach, your project or your working folder. What the profile says shapes the drafts and replies that go to PostRite. It does not read past conversations or the assistant's memory.
 - Through that server it reads the data you authorize: organizations, connected accounts, posts, media, results and, when enabled, comments, messages and saved replies.
 - It sends PostRite the drafts it writes and the replies you approve. PostRite delivers approved replies to the social network.

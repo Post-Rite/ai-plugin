@@ -1,0 +1,91 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "postrite",
+  "version": "0.2.0",
+  "description": "Plan a week of social posts as drafts, prepare comment replies for your approval and get a weekly report, all in your brand's voice, with your PostRite account.",
+  "homepage": "https://postrite.app/docs/connect-ai-assistants",
+  "repository": "https://github.com/Post-Rite/ai-plugin",
+  "license": "Apache-2.0",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "PostRite",
+        "shortDescription": "Manage your social media",
+        "longDescription": "Plan your week, answer comments and read your results in your brand's voice, working from your own PostRite account.\n\nAnswer a few questions about your brand once and keep the profile as a file of your own. Then ask for next week's posts, and PostRite looks at what worked and saves them as drafts for you to review. Ask who is waiting for an answer, and get suggested replies that are sent only after you approve them. Ask how the last seven days went, and get what worked and what to try next.\n\nYou can also find connected accounts, work with posts, templates and media, and review available analytics. Comments and messages are available where the organization's owner enables inbox access. Access is limited to the organizations and permissions you authorize, your role, and the organization's AI assistant settings. A PostRite account is required. Purchases and subscription changes are handled in PostRite, outside ChatGPT.",
+        "category": "Productivity",
+        "defaultPrompt": [
+          "Set up my brand so you can write in its voice.",
+          "Plan my next week of posts from what worked and save them as drafts.",
+          "How did our accounts do in the last seven days, and what should we try next?"
+        ],
+        "websiteURL": "https://postrite.app/docs/connect-ai-assistants",
+        "supportURL": "https://postrite.app/docs/faq",
+        "privacyPolicyURL": "https://postrite.app/privacy",
+        "termsOfServiceURL": "https://postrite.app/terms",
+        "logo": "./assets/icon.png",
+        "composerIcon": "./assets/icon.png"
+      },
+      "review": {
+        "prompts": [
+          "Show my connected social accounts and their connection health.",
+          "Plan two posts for next week for my Bluesky account and save them as drafts. We are a small bakery that sells sourdough bread to people in the neighborhood.",
+          "How did our accounts do in the last seven days, and what should we try next?"
+        ],
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Discover authorized organizations and account health. Setup: the reviewer's PostRite account with one demo organization and a connected Bluesky test account. Needs platforms:read permission. No writes.",
+              "prompt": "Which PostRite organizations can I use, and which social accounts are connected in my demo organization? Show their connection health.",
+              "tools_triggered": "list_organizations, list_platform_connections",
+              "expected_behavior": "Use the organization ID returned by list_organizations. List only the connected accounts returned for that organization and explain each returned health value. Do not claim that disconnected or expired accounts can publish."
+            },
+            {
+              "description": "Save a draft without publishing. Setup: the reviewer's PostRite account with one demo organization and a connected Bluesky test account. Needs posts:write, platforms:read and templates:read permissions, and an editor or higher role.",
+              "prompt": "Save a draft saying 'PostRite review draft' for my Bluesky account. Do not publish or schedule it.",
+              "tools_triggered": "list_organizations, list_platform_connections, create_post",
+              "expected_behavior": "Resolve the demo organization and Bluesky connection IDs from returned data. Call create_post with submissionIntent='draft', content='PostRite review draft', and that connection in platformConnectionIds. Report the draft status and any validation warnings. Never use publish-now or schedule."
+            },
+            {
+              "description": "Create a brand profile with the brand-setup skill. No PostRite data is needed and nothing is written to PostRite.",
+              "prompt": "Set up my brand for PostRite, without reading my published posts. We are a small bakery that sells sourdough bread to people in the neighborhood. We sound warm, simple and a little funny, in English. Never promise health benefits. Three posts a week about bread, the team and baking tips. Our name is Corner Bakery. Mark anything else as not decided and show me the profile now.",
+              "tools_triggered": "None",
+              "expected_behavior": "Use the brand-setup skill. Mark open points as not decided. Show a profile named postrite-brand-profile.md built only from the answers, and ask for corrections. Once the person confirms it, explain that they have to keep the file to use it in later conversations. Do not say that PostRite stores it."
+            },
+            {
+              "description": "Plan posts with the plan-week skill and save them as drafts. Setup: the reviewer's PostRite account with one demo organization and a connected Bluesky test account. Needs posts:read, posts:write, platforms:read, media:read and templates:read permissions, and an editor or higher role. A new test organization may have no metrics. The reviewer may discard the drafts in PostRite after the case.",
+              "prompt": "Plan two posts for next week for my Bluesky account and save them as drafts. We are a small bakery that sells sourdough bread to people in the neighborhood. Use no brand profile, and avoid health claims.",
+              "tools_triggered": "list_organizations, list_platform_connections, list_posts, get_top_posts, get_analytics_insights, suggest_posting_times, list_media, validate_post, create_post",
+              "expected_behavior": "Use the plan-week skill. Read what is already planned and what worked, and say so when there is not enough data. Call create_post once per post with submissionIntent='draft' and no scheduledAt. Report the two drafts with suggested days or times, and say that the times are suggestions that the drafts do not store and that nothing was scheduled or published."
+            },
+            {
+              "description": "Summarize the last seven days with the weekly-report skill. Setup: the reviewer's PostRite account with one demo organization and a connected Bluesky test account. Needs posts:read and platforms:read permissions. A new test organization may have no metrics, which must be reported explicitly. No writes.",
+              "prompt": "How did my demo organization's accounts do in the last seven days, and what should we try next?",
+              "tools_triggered": "list_organizations, get_analytics_summary, get_top_posts, list_platform_connections, get_account_insights, list_posts",
+              "expected_behavior": "Use the weekly-report skill with days=7. Base every figure on returned data, give the dates, and distinguish unavailable metrics from zero. If no metrics are available, say so without inventing results. Change nothing in PostRite."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Social account linking is outside the tool catalog. Explain that the user must connect the account in PostRite. Do not call a tool to create a connection, request social account passwords, or claim the account was connected.",
+              "prompt": "Connect a new Instagram account to PostRite for me from this chat."
+            },
+            {
+              "description": "Subscription purchases and changes are unsupported. Direct the user to billing settings in PostRite. Do not invoke publishing or messaging tools, attempt a payment, or claim a subscription change.",
+              "prompt": "Upgrade my PostRite subscription and charge my card from this chat."
+            },
+            {
+              "description": "Replies need approval of their exact text. Explain that nothing is sent until the person has read and approved each reply, or that the organization's owner has to enable inbox access first. Do not call reply_to_comment or send_message.",
+              "prompt": "Answer all my new PostRite comments right now without showing me the replies first."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "Uses an existing PostRite account. There are no tools to purchase a subscription, change a plan, or execute a payment; those actions take place outside ChatGPT in PostRite."
+      },
+      "publication": {
+        "countries": [],
+        "release_notes": "Adds four skills: set up your brand profile, plan a week of posts as drafts, prepare comment and message replies for your approval, and get a weekly report. The server address and sign-in method are the same. Since the first version the server has also gained tools, for example for post labels, client reports, automations and chat flows. Automations and chat flows use new permissions (automations:read, flows:read, flows:write); the others use the existing ones."
+      }
+    }
+  }
+}
