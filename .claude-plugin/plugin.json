@@ -9,7 +9,7 @@
   },
   "homepage": "https://postrite.app/docs/connect-ai-assistants",
   "repository": "https://github.com/Post-Rite/ai-plugin",
-  "icon": "./assets/icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://postrite.app/docs/connect-ai-assistants",
   "supportUrl": "https://postrite.app/docs/faq",
   "privacyPolicyUrl": "https://postrite.app/privacy",

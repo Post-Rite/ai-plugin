@@ -11,12 +11,12 @@ Plan your week, answer comments and read your results in your brand's voice, wor
 - **Answer comments:** "Show me the comments waiting for an answer and suggest replies."
 - **Get the report:** "How did our accounts do in the last seven days, and what should we try next?"
 
-| Skill | What it does |
-| - | - |
-| `brand-setup` | Asks what you sell, to whom, how you talk and what you never say, and writes a brand profile for you to keep |
-| `plan-week` | Reads your results and free time slots, writes the posts and saves them in PostRite as drafts |
-| `answer-comments` | Reads comments and messages, suggests replies and sends only the ones you approve |
-| `weekly-report` | Sums up the last seven days, what worked and what to try next |
+The skills behind them:
+
+- `brand-setup`: asks what you sell, to whom, how you talk and what you never say, and writes a brand profile for you to keep.
+- `plan-week`: reads your results and free time slots, writes the posts and saves them in PostRite as drafts.
+- `answer-comments`: reads comments and messages, suggests replies and sends only the ones you approve.
+- `weekly-report`: sums up the last seven days, what worked and what to try next.
 
 ## You stay in control
 
@@ -31,13 +31,13 @@ These are instructions that the assistant follows. Your assistant's own permissi
 1. You need a PostRite account with at least one connected social account. Saving drafts and replying need an active plan or trial, and a role in the organization that allows it. Reading still works without an active plan.
 2. The owner of the PostRite organization turns on **Remote MCP access** under Settings, Organization, General, AI Assistants.
 3. To work with comments and messages, the owner also turns on **Let AI assistants answer comments and messages** in the same place.
-4. Install the plugin, connect PostRite when asked, choose the organizations and approve the access.
+4. Add the plugin to your assistant, connect PostRite when asked, choose the organizations and approve the access.
 
 The [connection guide](https://postrite.app/docs/connect-ai-assistants) explains each step.
 
 ## Where it works
 
-The same skills work in Claude and in ChatGPT. Claude reads `.claude-plugin/plugin.json` and `.mcp.json`. ChatGPT reads `plugin.json` and `mcp.json`. Both use the `skills` and `assets` folders and connect to the same server.
+The same skills work in Claude and in ChatGPT. Claude reads `.claude-plugin/plugin.json` and `.mcp.json`. ChatGPT reads `plugin.json` and `mcp.json`. Both use the `skills` folder and connect to the same server.
 
 ## Where your brand profile lives
 
@@ -47,7 +47,7 @@ The profile is a text file named `postrite-brand-profile.md`. It is yours, and t
 
 If your assistant supports scheduled tasks, you can ask it to plan the week every Monday or to prepare reply suggestions every day. The schedule belongs to your assistant and may need a paid plan. Give the task access to your brand profile and name the PostRite organization when you have more than one.
 
-## What it runs, sends and reads
+## What it contains, sends and reads
 
 - The plugin contains text instructions and the address of one server, `https://mcp.postrite.app/mcp`. The ChatGPT package also names PostRite's sign-in addresses on `api.postrite.app`. It has no scripts, no hooks and no tracking.
 - It opens your brand profile, looking only for files named `postrite-brand-profile`, in the files you attach, your project or your working folder. What the profile says shapes the drafts and replies that go to PostRite. It does not read past conversations or the assistant's memory.
